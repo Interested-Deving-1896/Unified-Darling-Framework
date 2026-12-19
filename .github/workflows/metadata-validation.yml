@@ -1,0 +1,27 @@
+name: UDF metadata validation
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "fsa/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: udf-metadata-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out proposed source
+        uses: actions/checkout@v4
+      - name: Validate source registry JSON
+        run: python3 -m json.tool components/sources.json > /dev/null
+      - name: Validate registry contract
+        run: python3 scripts/validate_registry.py
