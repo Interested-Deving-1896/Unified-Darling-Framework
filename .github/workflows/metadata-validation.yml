@@ -24,7 +24,7 @@ jobs:
         with:
           # Fetch the PR head directly; synthetic merge refs may not be advertised
           # by this repository's current Git transport endpoint.
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
           persist-credentials: false
       - name: Validate source registry JSON
         run: python3 -m json.tool components/sources.json > /dev/null
