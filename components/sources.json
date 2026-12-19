@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "workspace": "Unified-Darling-Framework",
+  "policy": {"source_mode":"separately-versioned","no_implicit_history_merge":true,"no_implicit_license_relicensing":true,"experimental_tracks_are_isolated":true,"revision_pinning_required_before_reproducible_release":true},
+  "components": [
+    {"id":"darling-runtime","repository":"https://github.com/Interested-Deving-1896/darling.git","ref":"master","role":"primary-runtime","status":"foundation","license_observation":"GPL-3.0-or-later root LICENSE observed; verify file-level notices and bundled dependencies","integration":"Primary Darling runtime/userspace baseline."},
+    {"id":"darling-newlkm","repository":"https://github.com/Interested-Deving-1896/darling-newlkm.git","ref":"master","role":"kernel-research","status":"foundation","license_observation":"Root LICENSE/COPYING not found in initial probe; inspect complete tree before redistribution","integration":"Separate XNU/Mach/BSD/IOKit kernel development line."},
+    {"id":"darling-gdb","repository":"https://github.com/Interested-Deving-1896/darling-gdb.git","ref":"master","role":"debugger","status":"foundation","license_observation":"GPL-2.0-or-later in COPYING observed; verify file-level notices and dependencies","integration":"Darling-aware GDB and Mach-O debugging tools."},
+    {"id":"darwin-computa","repository":"https://github.com/Interested-Deving-1896/Darwin_Computa.git","ref":"master","role":"darwin-research","status":"research","license_observation":"README indicates GPL-2.0; verify complete licensing files and provenance","integration":"Research candidate; purpose and maintained interfaces need clarification."},
+    {"id":"darling-xnu","repository":"https://github.com/Interested-Deving-1896/darling-xnu.git","ref":"main","role":"xnu-reference","status":"foundation","license_observation":"Root license not confirmed in bootstrap inspection; review upstream Apple OSS notices and local changes","integration":"Primary XNU source reference candidate; pin commit and document upstream base."},
+    {"id":"darling-embedded","repository":"https://github.com/Interested-Deving-1896/darling_embedded.git","ref":"main","role":"embedded-experiment","status":"experimental","license_observation":"GPL-3.0-or-later root LICENSE observed; third-party/kernel components require separate review","integration":"Experimental ARM64/QEMU Darwin environment; not equivalent to the main Darling runtime."},
+    {"id":"darling-xnu-alt","repository":"https://github.com/Interested-Deving-1896/darling-xnu-alt.git","ref":"xsim","role":"alternative-xnu","status":"experimental","license_observation":"Root license not confirmed; review upstream notices and local changes","integration":"Alternative XNU line isolated from the primary XNU candidate."},
+    {"id":"isim-darling-xnu","repository":"https://github.com/Interested-Deving-1896/isim-darling-xnu.git","ref":"isim-native","role":"isim-xnu","status":"experimental","license_observation":"Root license not confirmed; review upstream notices and local changes","integration":"ISIM-specific XNU line isolated pending interface and provenance review."}
+  ]
+}
