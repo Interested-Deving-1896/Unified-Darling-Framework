@@ -25,3 +25,5 @@ jobs:
         run: python3 -m json.tool components/sources.json > /dev/null
       - name: Validate registry contract
         run: python3 scripts/validate_registry.py
+      - name: Run registry tests
+        run: python3 -m unittest discover -s tests -v
