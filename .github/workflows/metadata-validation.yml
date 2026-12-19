@@ -21,6 +21,11 @@ jobs:
     steps:
       - name: Check out proposed source
         uses: actions/checkout@v4
+        with:
+          # Fetch the PR head directly; synthetic merge refs may not be advertised
+          # by this repository's current Git transport endpoint.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
       - name: Validate source registry JSON
         run: python3 -m json.tool components/sources.json > /dev/null
       - name: Validate registry contract
